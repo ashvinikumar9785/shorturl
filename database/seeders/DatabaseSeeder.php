@@ -2,26 +2,24 @@
 
 namespace Database\Seeders;
 
+use App\Models\User;
+use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
-/**
- * Class DatabaseSeeder
- *
- * The foundational seeder orchestrator for the application. 
- * Invokes distinct, granular seeders to populate initial database states,
- * such as the root administrative entity.
- */
 class DatabaseSeeder extends Seeder
 {
+    use WithoutModelEvents;
+
     /**
      * Seed the application's database.
-     *
-     * @return void
      */
     public function run(): void
     {
-        $this->call([
-            SuperAdminSeeder::class,
+        // User::factory(10)->create();
+
+        User::factory()->create([
+            'name' => 'Test User',
+            'email' => 'test@example.com',
         ]);
     }
 }

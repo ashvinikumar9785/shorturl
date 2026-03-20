@@ -1,4 +1,8 @@
 <?php
 
-// Command routes typically go here. 
-// This file is intentionally left blank as there are no custom artisan commands required for this application.
+use Illuminate\Foundation\Inspiring;
+use Illuminate\Support\Facades\Artisan;
+
+Artisan::command('inspire', function () {
+    $this->comment(Inspiring::quote());
+})->purpose('Display an inspiring quote');
